@@ -1,4 +1,4 @@
-.PHONY: verify
+.PHONY: verify patchfile
 
 asm: asm.c
 	$(CC) -Wall -O0 -o asm asm.c
@@ -43,6 +43,6 @@ SRC =	Apple\ DOS\ 3.3C\ Source\ Code/DOS33C.pretty \
 	Apple\ DOS\ 3.3C\ Source\ Code/FORMATR.pretty \
 	Apple\ DOS\ 3.3C\ Source\ Code/DOSPTCH.pretty
 
-patchfile: $(SRC)
+patchfile:
 	cat $(SRC) > orig.s
 	diff -u orig.s apple-dos.s > patchfile || :

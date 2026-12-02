@@ -7,7 +7,7 @@
 ; #   FILE NAME:  DOS33C
 ; ####################################################################################################
 
-;;;                SBTL         "DOS3.3C w/ APPEND fix, U/L case"
+                SBTL         "DOS3.3C w/ APPEND fix, U/L case"
 ;;;                LST          ON,VSYM
 ;;;                MSB          OFF
 ORIGIN          EQU          $1B00
@@ -55,7 +55,7 @@ ULC             EQU          0                         ;1=ASM with lower case pa
 ; #   FILE NAME:  RELOCTR
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 *****************************************************
 *                                                   *
 * (C) COPYRIGHT 1978,1980,1982 APPLE COMPUTER, INC. *
@@ -154,7 +154,7 @@ PWCNST          EQU          $3F4                      ;NEW MONITOR ROM POWER UP
 *
 *
 ;;;                REP          40
-;;;                PAGE
+                PAGE
 BEGIN           JMP          DBINIT
 ;
 DOSREL          EQU          *
@@ -266,7 +266,7 @@ DR6             EQU          *
                 TAX
                 CPX          ADRTAB
                 BCC          DR3
-;;;                PAGE
+                PAGE
 ;
 ;RELOCATE CODE
 ;
@@ -315,7 +315,7 @@ DR9             SEC
                 CPX          CDETAB                    ; DONE
                 BCC          DR7                       ; BR IF NOT
 ;
-;;;                PAGE
+                PAGE
 ;
 ;MOVE TO RELOCATED CODE
 ;
@@ -340,7 +340,7 @@ DR10            LDA          (ZPGWRK),Y                ; BYTE FROM
                 BNE          DR10                      ; MOVE PAGE
 ;
 DR11            JMP          DBVECT+3                  ; DONE
-;;;                PAGE
+                PAGE
 ADRTAB          DFB          9*4
                 DW           SAT1
                 DW           EAT1
@@ -391,7 +391,7 @@ DOSLNG          DFB          <(ENDOFDOS-START)
 ;
 DELTA           DFB          0
 DPGCNT          DFB          <(ENDOFDOS-START)
-;;;                PAGE
+                PAGE
 
 ; ####################################################################################################
 ; #   END OF FILE:  RELOCTR
@@ -460,7 +460,7 @@ CMDETB          EQU          *
                 DW           EBRUN-1
                 DW           EVAR-1
 EAT1            EQU          *
-;;;                PAGE
+                PAGE
 ;
 ;NON-RELOCATING ADRS
 ;
@@ -493,7 +493,7 @@ AS2VT           DW           ASRUN2
                 DW           ASCNTU2
                 DW           ASRSEQ2
 AS2VTL          EQU          *-AS2VT
-;;;                PAGE
+                PAGE
 ;
 ;DOS BASIC INTERPRETER - INITIAL ENTRY
 ;
@@ -554,7 +554,7 @@ INITA           EQU          *
                 BMI          INITB                     ; BR IF INIT
                 JMP          (CONT)                    ; GO TO CONTINUE ENTRY
 INITB           JMP          (GO)                      ; GO TO GO ENTRY
-;;;                PAGE
+                PAGE
 INITC           EQU          *
                 ASL          A                         ; OF ISTATE NOT ON
                 BPL          INITD                     ; THEN NOT RAM AS
@@ -642,7 +642,7 @@ IFBL            EQU          *-IFB-1
 ; #   FILE NAME:  DOSHOOK
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ;CHRIN - CHAR RCVD VIA IN SWITCH
 ;
@@ -707,7 +707,7 @@ SVRB            LDA          SVOUTS,X                  ; MOVE SAVED OUT AND IN S
                 DEX
                 BPL          SVRB
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ;COS0 - 1ST CHAR OF PRINTED OUTPUT LINE
 ;CHECK FOR CNTL-D
@@ -752,7 +752,7 @@ COS2            EQU          *
 COS2A           LDX          #0                        ; SET FOR POSSIBLE C-D NEXT
                 STX          OSTATE                    ; NEXT STATE
                 JMP          PRRTN                     ; GO PRINT CHAR
-;;;                PAGE
+                PAGE
 ;
 ;COS3 - KEY IN ECHO PRINT
 ;
@@ -807,7 +807,7 @@ COS7            LDA          #0                        ;RESET RELOC STATE
                 STA          RSTATE
                 JSR          MVCSW                     ;FOR COMPATABILITY ON REENTRY
                 JMP          ERUN1
-;;;                PAGE
+                PAGE
 ;
 ;PRRTN - PRINT CHAR RETURN
 ;
@@ -869,7 +869,7 @@ PRCRIF          EQU          *
 ; #   FILE NAME:  CMDSCAN
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; SCNCMD - SCAN A COMMAND
 ;
@@ -922,7 +922,7 @@ CNF1            EQU          *
                 JMP          CMDRTN                    ; CNTL-D ONLY
 ;
 CSERR           JMP          ESYNTX
-;;;                PAGE
+                PAGE
 ;
 ; SYNTAX - FIGURE OUT WHAT WE GOT HERE
 ;
@@ -1000,7 +1000,7 @@ SN1             STA          FNAME1-1,Y                ; CLEAR FN1, FN2
                 DEY
                 BNE          SN1
                 RTS
-;;;                PAGE
+                PAGE
 SN10            EQU          *                         ; FILE NAMES NOT REQD
                 STA          FNAME1
                 LDA          #NUM1+NUM2                ; IF NEITHER NUM1
@@ -1033,7 +1033,7 @@ SERR3           LDA          #2                        ;RANGE ERROR!
                 JMP          ERROR
 SERR2           JMP          ESYNTX                    ;DISK CMD SYNTAX ERROR
 ;
-;;;                PAGE
+                PAGE
 ;
 ; SOPTS - LOOK FOR SYNTAX OPTIONS
 ;
@@ -1151,7 +1151,7 @@ ECMD            EQU          *
 ; #   FILE NAME:  XOPNCLS
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; GNXTC - GET NEXT CHAR
 ;
@@ -1183,7 +1183,7 @@ CLC1            STA          CCB-1,Y                   ; CLEAR BYTE
                 DEY
                 BNE          CLC1
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ; GETNUM - CONVERT ASCII INPUT TO NUMERIC
 ;
@@ -1234,7 +1234,7 @@ GN5             EQU          *
                 ASL          CNUM                      ; CNUM * 2
                 ROL          CNUM+1
                 RTS
-;;;                PAGE
+                PAGE
 ;
 HEXNUM          EQU          *
                 PLP
@@ -1258,7 +1258,7 @@ HN2             JSR          GN5                       ; OLD*16
                 ORA          CNUM                      ; OR IN NEW
                 STA          CNUM                      ; SAVE NEW
                 JMP          HN0                       ; GO FOR NEXT CHAR
-;;;                PAGE
+                PAGE
 ;
 ; EPR - EXECUTE PR#
 ;
@@ -1292,7 +1292,7 @@ ENM1            EQU          *
                 AND          MONMOD                    ; AND WITH CURRENT
                 STA          MONMOD                    ; SET NEW MODE
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ; EMAXF - EXECUTE MAX FILES
 ;
@@ -1336,7 +1336,7 @@ ELGO            EQU          *
 EVAR            EQU          *
                 LDA          #CRQVAR                   ; SET VARIFY
                 BNE          ELGO
-;;;                PAGE
+                PAGE
 ;
 ; EREN - RENAME A FILE
 ;
@@ -1359,7 +1359,7 @@ AP1             EQU          *
                 BNE          AP1                       ; BR IF NOT ZERO
 ;
                 JMP          BUMPER                    ; GO TO PATCH FOR APPEND FIX
-;;;                PAGE
+                PAGE
 ;
 ; EOPEN - OPEN A FILE
 ;
@@ -1396,7 +1396,7 @@ EO6             EQU          *
                 LDA          TEMP1A                    ; SET OPEN REQ
                 STA          CCBREQ
                 JMP          DOSGO                     ; GO OPEN
-;;;                PAGE
+                PAGE
 ;
 ; ECLOSE - EXECUTE CLOSE FILE COMMAND
 ;
@@ -1453,7 +1453,7 @@ CL2             RTS                                    ; DONE
 ; #   FILE NAME:  XLODSAV
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; EBSV - EXECUTE BINARY SAVE
 ;
@@ -1507,7 +1507,7 @@ EBLD1           EQU          *
 EBRUN           JSR          EBLD                      ;DO A BINARY LOAD
                 JSR          MVCSW                     ; GO RESTORE CHAR I/O SW
                 JMP          (CA)                      ; GO EXEC THE STUFF
-;;;                PAGE
+                PAGE
 ;
 ; ESAVE - EXECUTE SAVE REQUEST
 ;
@@ -1575,7 +1575,7 @@ SV3             STY          CCBBBA                    ; SET BLOCK ADR
                 JMP          VPATCH                    ;VERIFY AFTER SAVE
 GODOS           JSR          DOSGO                     ; GO DO IT
                 JMP          ECLOSE                    ; CLOSE FILE
-;;;                PAGE
+                PAGE
 NBPER           JMP          ERNU1
 ;
 ; ELOAD - EXECUTE LOAD REQUEST
@@ -1685,7 +1685,7 @@ LD1B            LDA          FNAME1,X                  ; INCASE IS RAM APPLESOFT
                 JMP          EAS                       ; GO FOR AS
 ;
 LD1C            RTS
-;;;                PAGE
+                PAGE
 ;
 ; ERUN - EXECUTE RUN REQUEST
 ;
@@ -1734,7 +1734,7 @@ ASRUN2          JSR          $E65                      ; RAM
 ; #   FILE NAME:  XMISCMD
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; EWRITE - WRITE CMD EXECUTE
 ;
@@ -1775,7 +1775,7 @@ RWP3            EQU          *
                 STA          CCBREQ
                 JSR          DOSGO
 RWPR            RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ;
 ; EINIT - EXECUTE INIT COMMAND
@@ -1803,7 +1803,7 @@ ECAT            EQU          *
                 LDA          CCBVOL
                 STA          CV
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ; EAS - EXECUTE APPLESOFT REQUEST
 ;
@@ -1850,7 +1850,7 @@ SWTST           EQU          *
                 CMP          AITSTL                    ; TEST AND
 SWTR            RTS                                    ; RETURN
 ;
-;;;                PAGE
+                PAGE
 ;
 ; EEXEC - EXECUTE EXEC CMD
 ;
@@ -1891,7 +1891,7 @@ EX1             JSR          RBYTE                     ; AND READ A RCORD
                 BEQ          EX0                       ; THEN TEST CR AGAIN
 ;
 EX2             RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ; OCTD - OUTPUT A CHAR TO DISK
 ;
@@ -1962,7 +1962,7 @@ ICFDB           EQU          *                         ; NOT RUN MODE
                 JSR          CLOSE                     ; GO CLOSE FILE
                 JSR          CLRSTS                    ; GO CLEAR STATES
                 JMP          ORTN
-;;;                PAGE
+                PAGE
 ;
 ; NXTEXC - NEXT EXECUTE CHAR
 ;
@@ -2000,7 +2000,7 @@ MVEFTA          EQU          *
 ; #   FILE NAME:  DOSGOER
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; DOSGO - GOTO DOS
 ;
@@ -2030,7 +2030,7 @@ DOSGO2A         JSR          MOVEOF                    ; MOVE END OF FILE PATCH
                 STX          CCBDAT                    ; DONE
 DG3             RTS
 ;
-;;;                PAGE
+                PAGE
 ;
 ; ERROR ROUTINE
 ;
@@ -2078,7 +2078,7 @@ EMPR1           EQU          *
                 PLA                                    ; RE-LOAD CHAR
                 BPL          EMPR1                     ; BR IF MORE CHARS
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ; OPNSUP - OPEN SET UP
 ;
@@ -2127,7 +2127,7 @@ CLRSTS          EQU          *
                 STY          ISTATE
                 STY          OSTATE
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ; FILSRC - SEARCH FOR FILE NAME1
 ;
@@ -2160,7 +2160,7 @@ FLS3            LDA          (ZPGWRK),Y                ; GET CHAR
 ;
 FLS4            SEC                                    ; NOT FOUND
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ; TSINIT - INITIALIZE FOR FTAB SEARCH
 ; TSNXT - GET NEXT FTAB ENTRY
@@ -2203,7 +2203,7 @@ TSTEXC          EQU          *
                 BEQ          TXC2                      ; IS
 TXC1            DEX                                    ; IS NOT
 TXC2            RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ; TSTFUC - TEST FILE USE CODE FOR PGM
 ;
@@ -2227,7 +2227,7 @@ TFUCR           RTS
 ; #   FILE NAME:  BLDFTAB
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; BLDFTB - BUILD FILE TABLES
 ; TABLE MAP:
@@ -2337,7 +2337,7 @@ BFTIB           EQU          *
                 STA          IBHMEM
                 STA          IBSOP
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ; MVISW - MOVE INPUT SWITCH
 ;
@@ -2383,7 +2383,7 @@ MVSRTN          EQU          *
 ; #   FILE NAME:  CMDTBLS
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; COMMAND NAME TABLE
 ;
@@ -2418,7 +2418,7 @@ CMDNTB          EQU          *
                 DCI          "BRUN"
                 DCI          "VERIFY"
                 DFB          0
-;;;                PAGE
+                PAGE
 ;
 ; COMMAND SYNTAX OP EQUATES FOR SYNTAX BYTE ONE
 ;
@@ -2474,7 +2474,7 @@ CMDSTB          EQU          *
                 DFB          FN1,V+D+S+ADR             ; BLOAD
                 DFB          FN1,V+D+S+ADR             ; BRUN
                 DFB          FN1,V+D+S                 ; VERIFY
-;;;                PAGE
+                PAGE
 ;
 ; OPTAB - OPTIONAL PARMS SYNTAX TABLES
 ;
@@ -2504,7 +2504,7 @@ OPTAB3          EQU          *
                 DW           32767                     ; REC BYTE NO RANGE
                 DW           0
                 DW           $FFFF                     ; ADDRESS RANGE
-;;;                PAGE
+                PAGE
 ;
 ; ERROR MESSAGE TABLES
 ;
@@ -2559,7 +2559,7 @@ EMDTB           EQU          *
 ; #   FILE NAME:  FDOSENT
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; MISC BUT REQD CELLS
 ;
@@ -2608,7 +2608,7 @@ FASB            DFB          $C1,$D0,$D0,$CC           ;'APPLESOFT' WITH BIT 7 H
                 DFB          $C5,$D3,$CF,$C6
                 DFB          $D4
 FASBL           EQU          *-FASB
-;;;                PAGE
+                PAGE
 ;
 ; DOS ADR TABLES (RELOCATED)
 ;
@@ -2649,7 +2649,7 @@ WVT             EQU          *
                 DW           WSPBLK-1                  ; 3-WR SPECIFIC BLOCK
                 DW           GOODIO-1                  ; 4 - SPARE
 EAT2            EQU          *
-;;;                PAGE
+                PAGE
 ;
 ; USERENT - DOS EXTERNAL ENTRY POINT (USER ENTRY)
 ; ENTRY PARM:
@@ -2693,7 +2693,7 @@ ERR2            JMP          ERROR2
 ; #   FILE NAME:  FOPCLRW
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ; FOPEN - OPEN A FILE
 ;
@@ -2811,7 +2811,7 @@ F01A            EQU          *
                 LDA          #17
                 STA          DCBVTN
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ; FCLOSE - CLOSE A FILE
 ;
@@ -2841,7 +2841,7 @@ FC1             EQU          *
 ;
 FC2             EQU          *
                 JMP          GOODIO                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 *   FRNME - RENAME A FILE
 ;
@@ -2857,7 +2857,7 @@ FRNME           EQU          *
                 JSR          MVFN                      ; GO MOVE FILE NAME
                 JSR          WRVDIR                    ; GO WRITE VDIR
                 JMP          GOODIO                    ; DONE RENAME
-;;;                PAGE
+                PAGE
 ;
 *   FREAD - READ A FILE
 ;
@@ -2894,7 +2894,7 @@ FWRITE          EQU          *
                 LDA          WVT,X
                 PHA
                 RTS                                    ; AND GO TO IT
-;;;                PAGE
+                PAGE
 ;
 *   RSPBYT - READ A SPECIFIC BYTE
 ;
@@ -2936,7 +2936,7 @@ GETBYT          EQU          *
                 RTS                                    ; RETURN
 ;
 EOFIN           JMP          ERROR5                    ; GO TO EOF RTN
-;;;                PAGE
+                PAGE
 ;
 *   WSPBYT - WRITE SPECIFIC BYTE
 ;
@@ -2991,7 +2991,7 @@ PB0             PLA                                    ; GET SAVED BYTE
 ; #   FILE NAME:  FDELCAT
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 *   FLOCK - LOCK A FILE
 ;
@@ -3030,7 +3030,7 @@ VAR1            JSR          LOCNXB                    ; READ A SECTOR
                 BNE          VAR1
                 INC          DCBCRS+1
                 JMP          VAR1                      ; READ THIS ONE
-;;;                PAGE
+                PAGE
 ;
 *   FDEL - DELETE A FILE
 ;
@@ -3090,7 +3090,7 @@ FDS1            STA          DCBALS,X
                 DEX
                 BPL          FDS1
                 RTS
-;;;                PAGE
+                PAGE
 ;
 *   RDIR - PRINT DIRECTORY
 ;
@@ -3182,7 +3182,7 @@ PRCR            EQU          *
                 LDA          #21                       ; RESET LINE COUNTER
                 STA          TEMP2
 PRCR1           RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 PRNUM           EQU          *
                 LDY          #2                        ; 3 DIGITS
 PRN1            LDA          #0                        ; INIT DIGIT TO ZERO
@@ -3210,7 +3210,7 @@ PRN3            EQU          *
                 BPL          PRN1                      ; BR IF MORE DIGIT
 ;
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 *   CLCFCB - GET FCB VIA INDEX AND MOVE IT
 ;
@@ -3252,7 +3252,7 @@ RF1             LDA          FCB,Y
 ; #   FILE NAME:  FMTRWIO
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 *   FFMT - EXECUTE FORMAT REQUEST
 ;
@@ -3320,7 +3320,7 @@ NT8             EQU          *
                 JSR          DLDSUP                    ; GO SET UP FOR DOSLDR
                 JSR          WBOOT                     ; GO WRITE THE BOOT
                 JMP          GOODIO                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 *   MVFCBX - MOVE FCB ADRS TO ZPGFCB
 ;
@@ -3337,7 +3337,7 @@ MVF1            EQU          *
                 STA          ZPGFCB+1
                 RTS
 ;
-;;;                PAGE
+                PAGE
 ;
 *   WRSECT - WRITE CURRENT SECTOR IF REQD
 ;
@@ -3356,7 +3356,7 @@ WRSGO           EQU          *
                 AND          DCBWRF
                 STA          DCBWRF
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 *   WRFDIR - WRITE FILE DIRECTRY IF REQD
 ;
@@ -3386,7 +3386,7 @@ MVFDBA          EQU          *
                 LDX          DCBCDT                    ; GET TRACK
                 LDY          DCBCDS                    ; GET SECTOR
                 RTS
-;;;                PAGE
+                PAGE
 ;
 *   RDFDIR - READ FILE DIRECTORY
 ;
@@ -3465,7 +3465,7 @@ RDFDC           LDY          #FDFRS                    ; GET POINTER TO FIRST RE
 ;
                 CLC
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ;RDSECT - READ A SECTOR
 ;
@@ -3497,7 +3497,7 @@ MSB1            STY          IBBUFP                    ; SET IOB SECTOR
 ; #   FILE NAME:  FLOCNXB
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ;RDVTOC - READ VTOC
 ;WRVTOC - WRITE VTOC
@@ -3516,7 +3516,7 @@ VTIO            LDY          AVTOC                     ; MOVE BUFF ADR
                 LDX          DCBVTN                    ; GET TRACK
                 LDY          #0
                 JMP          DCBIO                     ; GO DO I/O
-;;;                PAGE
+                PAGE
 ;
 ;RDVDIR - READ VOLUME DIRECTOR
 ;
@@ -3545,7 +3545,7 @@ RVDGO           EQU          *
                 JSR          DCBIO                     ; GO DO I/O
                 CLC
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ;WRVDIR - WRITE VOLUME DIRECTORY SECTOR
 ;
@@ -3565,7 +3565,7 @@ MVVDBA          EQU          *
                 LDA          AVOLDR+1
                 STA          IBBUFP+1
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ;DCBIO - DO I/O FOR A DCB
 ;
@@ -3614,7 +3614,7 @@ BADIO           LDA          IBSTAT                    ; GET STATUS
                 LDY          #CREIOE
 BD2             TYA
                 JMP          ERRORB                    ; GO RTN
-;;;                PAGE
+                PAGE
 ;
 ;LOCNXB - LOCATE NEXT BYTE
 ;
@@ -3682,7 +3682,7 @@ LNB8            EQU          *
                 LDY          DCBCSB                    ; GET SECT BYTE
                 CLC                                    ; CARRY CLEAR = ALL OK
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ;
 GNWSEC          EQU          *                         ; NEED NEW SECTOR
@@ -3705,7 +3705,7 @@ GNWSEC          EQU          *                         ; NEED NEW SECTOR
                 ORA          DCBWRF                    ; DIR AND SECTOR
                 STA          DCBWRF                    ; MUST BE WRITTEN
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ;INCRRB - INCREMENT RELATIVE RECORD BYTE
 ;
@@ -3736,7 +3736,7 @@ INCR2           STX          DCBCRB                    ; SAVE NEW RELATIVE BYTE
                 STY          DCBCRB+1
 ;
                 RTS
-;;;                PAGE
+                PAGE
 ;
 ;INCSCB - INCREMENT SECTOR BYTE
 ;
@@ -3750,7 +3750,7 @@ INCSCB          EQU          *
 ;
 INCS2           EQU          *
                 RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ;MIBDA - MOVE AND INCREMENT CCBDAT
 ;
@@ -3789,7 +3789,7 @@ DTB2            JMP          GOODIO                    ; FINISHED BLOCK
 ; #   FILE NAME:  FLOCSEC
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;
 ;FNDFIL - FIND FILE NAME IN VOLUUME DIR
 ;
@@ -3865,7 +3865,7 @@ FF4A            EQU          *
                 LDY          TEMP2
                 BNE          FF1
                 JMP          ERROR9
-;;;                PAGE
+                PAGE
 ;
 ;GETSEC - GET A SECTOR
 ;
@@ -3938,7 +3938,7 @@ GS7             DEY
                 STA          DCBALS                    ; SET IN DCB SECTOR BYTE
                 BNE          GS0                       ; GO ALLOCATED SECTOR
 ERR9            JMP          ERROR9
-;;;                PAGE
+                PAGE
 ;
 ;FRETRK - FREE TRACK OF SECTORS
 ;
@@ -3980,7 +3980,7 @@ FS3             LDA          DCBABM-1,X                ; GET BIT MAP BYTE
                 DEX
                 BNE          FS3
 FS4             RTS                                    ; DONE
-;;;                PAGE
+                PAGE
 ;
 ;LOCSEC - LOCATE SECTOR FOR RECORD I/O
 ;
@@ -4040,7 +4040,7 @@ DONTINC         RTS
 ;;;                STA          DCBCRS+1
 ;;;                RTS
 ;;;                FIN
-;;;                PAGE
+                PAGE
 ERROR1          LDA          #CREFUN
                 BNE          ERRORA
 ERROR2          LDA          #CRERR
@@ -4085,7 +4085,7 @@ EC2             EQU          *
 ; #   FILE NAME:  FVCBUFS
 ; ####################################################################################################
 
-;;;                PAGE
+                PAGE
 ;MISC DOS WORK CELLS
 ;
 CVDTRK          DFB          0                         ; CUR VOL DIR TRK
@@ -4104,7 +4104,7 @@ FTTAB           ASC          "TIAB" ; FILE TYPE CONVERSION TABLE"
 VOLMES          ASC          " EMULOV KSID" ; "DISK VOLUME " BACKWARDS "
 ;;;                MSB          OFF
 VML             EQU          *-VOLMES-1
-;;;                PAGE
+                PAGE
 ;VTOC RECORD AREA
 VTOC            EQU          *
 VDOST           DFB          4                         ; DOS TYPE
@@ -4134,7 +4134,7 @@ VSECAL          EQU          *                         ; SECTOR ALLOCATION AREA
 ;WHERE N=NO SECTORS PER TRACK
 ;
 ;
-;;;                PAGE
+                PAGE
                 ORG          VTOC+256
 ;
 ;VOLUME DIRECTORY AREA
@@ -4158,7 +4158,7 @@ VDEND           EQU          *
 VDLEN           EQU          *-VOLDIR
 VDFLEN          EQU          *-VDFILE
 ;
-;;;                PAGE
+                PAGE
 ;
 ;COMMAND CONTROL BLOCK (CCB)
 ;
@@ -4225,7 +4225,7 @@ CCBLEN          EQU          *-CCB                     ; CCB LENGTH
 CFCBAD          EQU          CCBFCB
 CFCBDR          EQU          CCBDBP
 CFCBSB          EQU          CCBSBP
-;;;                PAGE
+                PAGE
 ;
 ;FILE CONTROL BLOCK (FCB) DEFINITION
 ;DCB - FILE DATA CONTROL BLOCK
@@ -4285,7 +4285,7 @@ FCBLEN          EQU          *-FCB                     ; FCB LENGTH
 ; #   FILE NAME:  BOOTLDR
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR DOS BOOT'
+                SBTL         '16-SECTOR DOS BOOT'
 HERE3L          EQU          >*
 REMDR3          EQU          256-HERE3L
                 ORG          *+REMDR3
@@ -4331,7 +4331,7 @@ MONINIT         EQU          $FB2F                     ;MONINIT SCREEN
 BHERE3          EQU          >*
 BOOTCNT         EQU          $800+BHERE3
                 DFB          01
-;;;                PAGE
+                PAGE
                 LDA          POINTA+1                  ;WHERE DID BSECTR GET LOADED?
                 CMP          #09                       ; (AT 0800)?
                 BNE          READNEXT                  ;=>NO. WE'RE LOADING SOMETHING
@@ -4381,7 +4381,7 @@ TABLE           EQU          $800+BHERE2
                 DFB          03,01,14                  ;06->03,07->01,08->14
                 DFB          12,10,08                  ;09->12,10->10,11->08
                 DFB          06,04,02,15               ;12->6,13->04,14->02,15->15
-;;;                PAGE
+                PAGE
 ;;;                REP          40
 * APPEND BUG PATCHES
 ****************************
@@ -4431,7 +4431,7 @@ FIXIT           EQU          *
                 LDX          #$FF                      ;SET FLAG SO APPEND WILL
                 STX          EOFFLAG                   ;KNOW TO CROSS SECTOR BOUNDARY
                 BNE          BACK                      ;ALWAYS TAKEN
-;;;                PAGE
+                PAGE
 ;;;                REP          40
 * END OF BOOT PAGE DATA SETUP
 ;;;                REP          40
@@ -4534,7 +4534,7 @@ BHERE5          EQU          >*
 BGRPGC          EQU          $800+BHERE5
 GRPGC           DFB          <(ENDOFDOS-TRK0LDR-$100)
 ********************
-;;;                PAGE
+                PAGE
 DOSLODR         EQU          *
 ;;;                DO           >DOSLODR
 ;;;                ???                                    ;ERROR IF NOT ON PAGE BOUNDARY
@@ -4583,7 +4583,7 @@ DOSINT          EQU          *
 RCBACK          JSR          SETKBD
 ;
 DI3             JMP          DOSREL                    ; GO TO POST INIT ROUTINE
-;;;                PAGE
+                PAGE
 WBOOT           EQU          *
                 LDA          ADOSLD+1
                 SEC
@@ -4614,7 +4614,7 @@ WBOOT           EQU          *
                 JSR          BOOTIO                    ;AND WRITE DOWN TO ZERO
                 RTS
                 DS           6,0                       ;FILL WITH BRKS
-;;;                PAGE
+                PAGE
 BOOTIO          EQU          *
                 LDA          BAIOB+1
                 LDY          BAIOB
@@ -4634,7 +4634,7 @@ BIO1            STY          IBSECT                    ; SET NEXT SECTOR
                 BNE          BOOTIO                    ; BR IF NOT DONE
                 RTS
 ;
-;;;                PAGE
+                PAGE
 DISKIO          PHP                                    ;SAVE INTERUPT STATUS
                 SEI                                    ;INHIBIT INTERUPT WHILE
                 JSR          RWTS                      ; ACCESSING DISK
@@ -4668,7 +4668,7 @@ BRWCNT          DFB          0                         ;WRK CTR FOR BOOTIO
                 DFB          $1B
 BAIOB           DW           IOB
 ADOSLD          DW           TRK0LDR
-;;;                PAGE
+                PAGE
 ;
 ;IOB - INPUT / OUTPUT CONTROL BLOCK
 ;THE IOB IS USED FOR THE INTERFACE
@@ -4701,7 +4701,7 @@ IBPDRV          DFB          1                         ; PREVIOUS DRIVE
 IBSPAR          DS           2,0                       ; IOB SPARES
 DCT             DFB          0,1,$EF,$D8
                 DS           1,0                       ;FILL IN 3700 PAGE
-;;;                PAGE
+                PAGE
 ;
 ;FILE DIRECTORY DEFINITION
 ;
@@ -4735,7 +4735,7 @@ FDLAST          EQU          FILDIR+256
 ; #   FILE NAME:  COREQUS
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR CORE ROUTINES'
+                SBTL         '16-SECTOR CORE ROUTINES'
 ***************************
 *                         *
 *         DISC-II         *
@@ -4758,7 +4758,7 @@ FDLAST          EQU          FILDIR+256
 *                         *
 ***************************
 ASC1            EQU          *                         ;TELL RELOCATOR WHERE CORE STARTS
-;;;                PAGE
+                PAGE
 ***************************
 *                         *
 *     CRITICAL TIMING     *
@@ -4803,7 +4803,7 @@ ASC1            EQU          *                         ;TELL RELOCATOR WHERE COR
 *  DNIBL,$FF ARE USED.    *
 *                         *
 ***************************
-;;;                PAGE
+                PAGE
 ***************************
 *                         *
 *         EQUATES         *
@@ -4921,7 +4921,7 @@ Q7H             EQU          $C08F                     ;Q7H,Q6H=WRITE STORE
 ; #   FILE NAME:  PRENIBL
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR PRENIBLIZE'
+                SBTL         '16-SECTOR PRENIBLIZE'
 ****************************
 *                          *
 *    PRENIBLIZE SUBR       *
@@ -4987,7 +4987,7 @@ PRENIB2         LDA          NBUF2,X
 ; #   FILE NAME:  WRITRTN
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR WRITE'
+                SBTL         '16-SECTOR WRITE'
 ************************
 *                      *
 *      WRITE SUBR      *
@@ -5127,7 +5127,7 @@ WNIBL           STA          Q6H,X                     ;(5)  NIBL WRITE SUB.
 ; #   FILE NAME:  POSTNRD
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR POSTNIBLIZE'
+                SBTL         '16-SECTOR POSTNIBLIZE'
 ***************************
 *                         *
 *    POSTNIBLIZE SUBR     *
@@ -5186,7 +5186,7 @@ POST2           DEX                                    ;NBUF IDX $55 TO $0.
                 CPY          T0                        ;DONE IF EQUAL T0.
                 BNE          POST2
                 RTS                                    ;RETURN.
-;;;                SBTL         '16-SECTOR READ'
+                SBTL         '16-SECTOR READ'
 **************************
 *                        *
 *     READ SUBROUTINE    *
@@ -5304,7 +5304,7 @@ RDERR           SEC                                    ;INDICATE 'ERROR EXIT'.
 ; #   FILE NAME:  RDADSEK
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR READ ADDRESS'
+                SBTL         '16-SECTOR READ ADDRESS'
 ****************************
 *                          *
 *    READ ADDRESS FIELD    *
@@ -5407,7 +5407,7 @@ RDA7            LDA          Q6L,X                     ;SECOND BIT-SLIP NIBL.
                 BNE          RDERR                     ;ERROR IF NONMATCH.
 RDEXIT          CLC                                    ;CLEAR CARRY ON
                 RTS                                    ;NORMAL READ EXITS.
-;;;                SBTL         '16-SECTOR SEEK'
+                SBTL         '16-SECTOR SEEK'
 **************************
 *                        *
 *  FAST SEEK SUBROUTINE  *
@@ -5519,7 +5519,7 @@ SEEKRTS         RTS                                    ;AND RETURN
 ; #   FILE NAME:  MSWAITR
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR MSWAIT'
+                SBTL         '16-SECTOR MSWAIT'
 **************************
 *   MSWAIT SUBROUTINE    *
 **************************
@@ -5573,7 +5573,7 @@ OFFTABLE        DFB          $70,$2C,$26
                 DFB          $22,$1F,$1E
                 DFB          $1D,$1C,$1C
                 DFB          $1C,$1C,$1C
-;;;                SBTL         '16-SECTOR NYBBLE TABLES'
+                SBTL         '16-SECTOR NYBBLE TABLES'
 ***************************
 *                         *
 *     6-BIT TO 7-BIT      *
@@ -5613,7 +5613,7 @@ NIBL            DFB          $96,$97,$9A
                 DFB          $F9,$FA,$FB
                 DFB          $FC,$FD,$FE
                 DFB          $FF
-;;;                PAGE
+                PAGE
 ***************************
 *      7-BIT TO 6-BIT     *
 *     'DENIBLIZE' TABL    *
@@ -5635,7 +5635,7 @@ NIBL            DFB          $96,$97,$9A
 ***************************
 XP              EQU          <*                        ;CURRENT PAGE ADDRESS
 DNIBL           EQU          256*XP                    ;DNIBL TABLE PAGE
-;;;                PAGE
+                PAGE
 ***********************************************
 *
 * GHOST APPEND BUG PATCH BY
@@ -5672,7 +5672,7 @@ FIXIT2          EQU          *
                 STX          ENTSTK
                 JMP          GOODIO
 ;;; End of FIXIT2
-;;;                PAGE
+                PAGE
 PEC1            EQU          *                         ;Tell relocater where to stop
 PD1             EQU          >*
 PD2             EQU          $96-PD1
@@ -5713,7 +5713,7 @@ PD2             EQU          $96-PD1
                 DFB          $39,$3A,$3B
                 DFB          $3C,$3D,$3E
                 DFB          $3F
-;;;                PAGE
+                PAGE
 ***************************
 *                         *
 *    NYBBLE BUFFERS       *
@@ -5742,7 +5742,7 @@ NBUF2           DS           86,0                      ;NBUF2
 ; #   FILE NAME:  WRITADR
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR WRITE ADDRESS'
+                SBTL         '16-SECTOR WRITE ADDRESS'
 ********************************
 *                              *
 *  WRITE ADR FIELD SUBROUTINE  *
@@ -5877,7 +5877,7 @@ XP2H            EQU          256*XP2                   ;NOW AS 16-BITS
 ; #   FILE NAME:  RWTSONE
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR RWTS'
+                SBTL         '16-SECTOR RWTS'
 ****************************
 *         DISK II          *
 * READ/WRITE TRACK-SECTOR  *
@@ -5930,7 +5930,7 @@ MAXSEEKS        EQU          4                         ;MAX FOR SEEKCNT
 SEEKCNT         EQU          $4F8                      ;# RESEEKS BEFORE RECALIBRATE
 RETRYCNT        EQU          $578
 RECALCNT        EQU          $6F8                      ;# RECALIBRATES -1
-;;;                PAGE
+                PAGE
 ;;;                LST          OFF
 ;;;                DO           DIAGMODE
 ;;;*
@@ -6056,7 +6056,7 @@ RECALCNT        EQU          $6F8                      ;# RECALIBRATES -1
 * FOR DISK II)           *
 *                        *
 **************************
-;;;                PAGE
+                PAGE
 RWTS            STY          IOBPL                     ;UPON ENTRY, A&Y POINT AT THE
                 STA          IOBPH                     ;I/O CONTROL BLOCK (IOB)
 ;;;                LST          OFF
@@ -6526,7 +6526,7 @@ SETRTS          RTS
 ; #   FILE NAME:  FORMATR
 ; ####################################################################################################
 
-;;;                SBTL         '16-SECTOR FORMATTER'
+                SBTL         '16-SECTOR FORMATTER'
 ****************************
 *                          *
 *  FORMAT DISK AND RETURN  *
@@ -6588,7 +6588,7 @@ FORMERR         LDY          #$0D
                 SEC                                    ;SET CARRY TO INDICATE ERR.
 FORMDONE        LDA          MOTOROFF,X                ;TURN MOTOR OFF.
                 RTS                                    ;AND RETURN.
-;;;                PAGE
+                PAGE
 ******************************
 *                            *
 *   WRITE TRACK SUBROUTINE   *
@@ -6608,7 +6608,7 @@ WSECT0          EQU          *
                 LDA          NSECT
                 CMP          #$10
                 BCC          WSECT                     ;CONTINUE IF NOT DONE.
-;;;                PAGE
+                PAGE
 *****************************
 *                           *
 *     VERIFY ROUTINE        *
@@ -6641,7 +6641,7 @@ WSECT0          EQU          *
 *  GREATER).                *
 *                           *
 *****************************
-;;;                PAGE
+                PAGE
 VTRACK          LDY          #$F
                 STY          NSECT                     ;SET 16 BYTES OF
                 LDA          #$30                      ;SECTOR FOUND TABLE
@@ -6753,7 +6753,7 @@ INTRLEAV        EQU          *
 ; #   FILE NAME:  DOSPTCH
 ; ####################################################################################################
 
-;;;                SBTL         "DOS PATCHES"
+                SBTL         "DOS PATCHES"
 ********************************
 *
 * DOS 3.2 PATCHES BY DICK HUSTON

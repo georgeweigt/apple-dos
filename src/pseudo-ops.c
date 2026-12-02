@@ -146,3 +146,56 @@ scan_ds(void)
 	for (i = 0; i < n; i++)
 		emit_byte(value);
 }
+
+void
+scan_page(void)
+{
+	while (*scanptr && *scanptr != '\n')
+		scanptr++;
+	if (*scanptr == '\n')
+		scanptr++;
+	token = T_LF;
+}
+
+void
+scan_sbtl(void)
+{
+	while (*scanptr && *scanptr != '\n')
+		scanptr++;
+	if (*scanptr == '\n')
+		scanptr++;
+	token = T_LF;
+}
+
+void
+scan_skp(void)
+{
+	int t = pass;
+	pass = 2; // no undefined symbols
+
+	scan_token();
+	scan_value();
+
+//	curloc += value;
+
+	pass = t;
+}
+
+void
+scan_str(void)
+{
+	char *s;
+	do {
+		scan_token();
+		if (token == T_QUOSTR) {
+			emit_byte(tokenlen);
+			s = tokenbuf;
+			while (*s)
+				emit_byte(*s++ | 0x80);
+			scan_token();
+		} else {
+			scan_value();
+			emit_byte(value);
+		}
+	} while (token == ',');
+}

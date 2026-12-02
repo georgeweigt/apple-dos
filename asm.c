@@ -286,6 +286,10 @@ void scan_db(void);
 void scan_dw(void);
 void scan_ddb(void);
 void scan_ds(void);
+void scan_page(void);
+void scan_sbtl(void);
+void scan_skp(void);
+void scan_str(void);
 char * readfile(char *filename);
 void scan_file(int k);
 void scan_line(void);
@@ -662,6 +666,59 @@ scan_ds(void)
 	for (i = 0; i < n; i++)
 		emit_byte(value);
 }
+
+void
+scan_page(void)
+{
+	while (*scanptr && *scanptr != '\n')
+		scanptr++;
+	if (*scanptr == '\n')
+		scanptr++;
+	token = T_LF;
+}
+
+void
+scan_sbtl(void)
+{
+	while (*scanptr && *scanptr != '\n')
+		scanptr++;
+	if (*scanptr == '\n')
+		scanptr++;
+	token = T_LF;
+}
+
+void
+scan_skp(void)
+{
+	int t = pass;
+	pass = 2; // no undefined symbols
+
+	scan_token();
+	scan_value();
+
+//	curloc += value;
+
+	pass = t;
+}
+
+void
+scan_str(void)
+{
+	char *s;
+	do {
+		scan_token();
+		if (token == T_QUOSTR) {
+			emit_byte(tokenlen);
+			s = tokenbuf;
+			while (*s)
+				emit_byte(*s++ | 0x80);
+			scan_token();
+		} else {
+			scan_value();
+			emit_byte(value);
+		}
+	} while (token == ',');
+}
 char *
 readfile(char *filename)
 {
@@ -999,6 +1056,10 @@ scan_line(void)
 			scan_plp();
 			break;
 		}
+		if (strcmp(tokenbuf, "page") == 0) {
+			scan_page();
+			break;
+		}
 		err = 1;
 		break;
 
@@ -1049,6 +1110,18 @@ scan_line(void)
 		}
 		if (strcmp(tokenbuf, "sty") == 0) {
 			scan_sty();
+			break;
+		}
+		if (strcmp(tokenbuf, "sbtl") == 0) {
+			scan_sbtl();
+			break;
+		}
+		if (strcmp(tokenbuf, "skp") == 0) {
+			scan_skp();
+			break;
+		}
+		if (strcmp(tokenbuf, "str") == 0) {
+			scan_str();
 			break;
 		}
 		err = 1;
@@ -1396,7 +1469,7 @@ scan_token(void)
 	if (isalpha(*scanptr)) {
 		do
 			scanptr++;
-		while (isalnum(*scanptr));
+		while (isalnum(*scanptr) || *scanptr == '.');
 		tokenlen = scanptr - tokenptr;
 		if (tokenlen > TOKENBUFLEN)
 			scan_error("Too long");
@@ -1457,14 +1530,17 @@ scan_token(void)
 
 	if (*scanptr == '\'') {
 		scanptr++;
-		if (*scanptr && scanptr[1] == '\'') {
-			tokenbuf[0] = *scanptr;
-			tokenbuf[1] = 0;
-			tokenlen = 1;
-			scanptr += 2;
-			token = T_QUOSTR;
-		} else
-			scan_error("Syntax error");
+		while (*scanptr && *scanptr != '\'' && *scanptr != '\n')
+			scanptr++;
+		if (*scanptr != '\'')
+			scan_error("Runaway string");
+		scanptr++;
+		tokenlen = scanptr - tokenptr - 2;
+		if (tokenlen > TOKENBUFLEN)
+			scan_error("Too long");
+		memcpy(tokenbuf, tokenptr + 1, tokenlen);
+		tokenbuf[tokenlen] = 0;
+		token = T_QUOSTR;
 		return;
 	}
 

@@ -286,6 +286,10 @@ scan_line(void)
 			scan_plp();
 			break;
 		}
+		if (strcmp(tokenbuf, "page") == 0) {
+			scan_page();
+			break;
+		}
 		err = 1;
 		break;
 
@@ -336,6 +340,18 @@ scan_line(void)
 		}
 		if (strcmp(tokenbuf, "sty") == 0) {
 			scan_sty();
+			break;
+		}
+		if (strcmp(tokenbuf, "sbtl") == 0) {
+			scan_sbtl();
+			break;
+		}
+		if (strcmp(tokenbuf, "skp") == 0) {
+			scan_skp();
+			break;
+		}
+		if (strcmp(tokenbuf, "str") == 0) {
+			scan_str();
 			break;
 		}
 		err = 1;
@@ -683,7 +699,7 @@ scan_token(void)
 	if (isalpha(*scanptr)) {
 		do
 			scanptr++;
-		while (isalnum(*scanptr));
+		while (isalnum(*scanptr) || *scanptr == '.');
 		tokenlen = scanptr - tokenptr;
 		if (tokenlen > TOKENBUFLEN)
 			scan_error("Too long");
@@ -744,14 +760,17 @@ scan_token(void)
 
 	if (*scanptr == '\'') {
 		scanptr++;
-		if (*scanptr && scanptr[1] == '\'') {
-			tokenbuf[0] = *scanptr;
-			tokenbuf[1] = 0;
-			tokenlen = 1;
-			scanptr += 2;
-			token = T_QUOSTR;
-		} else
-			scan_error("Syntax error");
+		while (*scanptr && *scanptr != '\'' && *scanptr != '\n')
+			scanptr++;
+		if (*scanptr != '\'')
+			scan_error("Runaway string");
+		scanptr++;
+		tokenlen = scanptr - tokenptr - 2;
+		if (tokenlen > TOKENBUFLEN)
+			scan_error("Too long");
+		memcpy(tokenbuf, tokenptr + 1, tokenlen);
+		tokenbuf[tokenlen] = 0;
+		token = T_QUOSTR;
 		return;
 	}
 
