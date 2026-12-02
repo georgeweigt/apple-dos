@@ -1,48 +1,15 @@
 ;;; This file has the append fix removed to match the January 1983 disk image.
 
-;;; Three semicolons indicate changes to the original source code.
-
 ; ####################################################################################################
 ; #   PROJECT  :  APPLE ][ DOS 3.3 C SOURCE CODE LISTING -- (C) APPLE COMPUTER INC. JULY 1983
 ; #   FILE NAME:  DOS33C
 ; ####################################################################################################
 
                 SBTL         "DOS3.3C w/ APPEND fix, U/L case"
-;;;                LST          ON,VSYM
-;;;                MSB          OFF
 ORIGIN          EQU          $1B00
 DIAGMODE        EQU          0
 DOS33B          EQU          1
 ULC             EQU          0                         ;1=ASM with lower case patch
-;;;                INCLUDE      RELOCTR,,2
-;;;                INCLUDE      DOSINIT,,2
-;;;                INCLUDE      DOSHOOK,,2
-;;;                INCLUDE      CMDSCAN,,2
-;;;                INCLUDE      XOPNCLS,,2
-;;;                INCLUDE      XLODSAV,,2
-;;;                INCLUDE      XMISCMD,,2
-;;;                INCLUDE      DOSGOER,,2
-;;;                INCLUDE      BLDFTAB,,2
-;;;                INCLUDE      CMDTBLS,,2
-;;;                INCLUDE      FDOSENT,,2
-;;;                INCLUDE      FOPCLRW,,2
-;;;                INCLUDE      FDELCAT,,2
-;;;                INCLUDE      FMTRWIO,,2
-;;;                INCLUDE      FLOCNXB,,2
-;;;                INCLUDE      FLOCSEC,,2
-;;;                INCLUDE      FVCBUFS,,2
-;;;                INCLUDE      BOOTLDR,,2
-;;;                INCLUDE      COREQUS,,1
-;;;                INCLUDE      PRENIBL,,1
-;;;                INCLUDE      WRITRTN,,1
-;;;                INCLUDE      POSTNRD,,1
-;;;                INCLUDE      RDADSEK,,1
-;;;                INCLUDE      MSWAITR,,1
-;;;                INCLUDE      WRITADR,,1
-;;;                INCLUDE      RWTSONE,,1
-;;;                INCLUDE      RWTSTWO,,1
-;;;                INCLUDE      FORMATR,,1
-;;;                INCLUDE      DOSPTCH,,1
 
 ; ####################################################################################################
 ; #   END OF FILE:  DOS33C
@@ -147,13 +114,11 @@ INSDS2          EQU          $F88E
 LENGTH          EQU          $2F
 ZRSET           EQU          $3F2                      ;NEW MONITOR ROM RESET VECTOR
 PWCNST          EQU          $3F4                      ;NEW MONITOR ROM POWER UP CONSTANT
-;;;                REP          40
 *
 *
                 ORG          ORIGIN
 *
 *
-;;;                REP          40
                 PAGE
 BEGIN           JMP          DBINIT
 ;
@@ -874,13 +839,8 @@ PRCRIF          EQU          *
 ; SCNCMD - SCAN A COMMAND
 ;
 SCNCMD          EQU          *
-;;;                DO           ULC
-;;;                LDX          #0                        ;Init X for lower case check
-;;;                JSR          UPRCASE                   ;Go check
-;;;                ELSE
                 LDY          #$FF                      ;Set CMDNO to -1
                 STY          CMDNO
-;;;                FIN
                 INY                                    ; INCR TABLE INDEX
                 STY          SVCMD
 SC0             EQU          *
@@ -2019,13 +1979,7 @@ YESEOF          JMP          EOFFIX                    ;MABYE FIX IT UP?
 * DOS 3.3  (REV B) PATCH
 *
 ***************************
-;;;                DO           DOS33B
 DOSGO2A         JSR          MOVEOF                    ; MOVE END OF FILE PATCH
-;;;                ELSE
-;;;                NOP
-;;;DOSGO2A         NOP
-;;;                NOP
-;;;                FIN
                 LDX          #0                        ; SET OTHER EIF
                 STX          CCBDAT                    ; DONE
 DG3             RTS
@@ -2594,9 +2548,7 @@ CR              DW           0                         ; RECORD NUMBER
 CB              DW           0                         ; RECORD BYTE
 CA              DW           0                         ; ADDRESS
 IMBITS          DFB          0
-;;;                MSB          ON
 FNAME1          ASC          "HELLO                         " ; FILENAME 1"
-;;;                MSB          OFF
 FNAME2          DS           30,$A0                    ;FILENAME 2
 DFNFTS          DFB          3                         ; DEFAULT FILE TABLES = 3
 CCHAR           DFB          $84                       ; CONTROL CHAR
@@ -4018,9 +3970,7 @@ LS2             ROR          A                         ; MULT BY 2
                 DEY                                    ; DEC BIT COUNT
                 BNE          LS1                       ; BR IF MORE BITS
 ;
-;;;                DO           DOS33B
                 CLC                                    ; FOR FILE LENGTH > $7FFF BYTES
-;;;                FIN
                 LDA          CCBBYT                    ; ADD REL BYTE RESULT
                 STA          DCBCRB                    ; (SAVE REL BYTE)
                 ADC          DCBCSB
@@ -4029,17 +3979,10 @@ LS2             ROR          A                         ; MULT BY 2
                 STA          DCBCRB+1                  ; (SAVE REL BYTE)
                 ADC          DCBCRS
                 STA          DCBCRS
-;;;                DO           DOS33B
                 BCC          DONTINC
                 INC          DCBCRS+1
 DONTINC         RTS
                 DS           2,$00
-;;;                ELSE
-;;;                LDA          #0
-;;;                ADC          DCBCRS+1
-;;;                STA          DCBCRS+1
-;;;                RTS
-;;;                FIN
                 PAGE
 ERROR1          LDA          #CREFUN
                 BNE          ERRORA
@@ -4098,11 +4041,9 @@ TEMP3           DFB          0                         ; TEMP BYTE 3
 ENTSLT          DFB          0                         ; BOOT SLOT SAVED
 ALC10S          DFB          0,0,$FF,$FF               ; ALLOCATATION TRACK BIT MAP
 CVTAB           DFB          1,10,100                  ; CONVERSION TABLE
-;;;                MSB          ON
 FTTAB           ASC          "TIAB" ; FILE TYPE CONVERSION TABLE"
                 ASC          "SRAB"
 VOLMES          ASC          " EMULOV KSID" ; "DISK VOLUME " BACKWARDS "
-;;;                MSB          OFF
 VML             EQU          *-VOLMES-1
                 PAGE
 ;VTOC RECORD AREA
@@ -4290,9 +4231,6 @@ HERE3L          EQU          >*
 REMDR3          EQU          256-HERE3L
                 ORG          *+REMDR3
 TRK0LDR         EQU          *
-;;;                DO           >TRK0LDR
-;;;                ???                                    ;DELIBERATE ERROR IF NOT AT PAGE BOUNDARY
-;;;                FIN
 ***************************
 *                         *
 * 16-SECTOR DOS BOOTSTRAP *
@@ -4382,7 +4320,6 @@ TABLE           EQU          $800+BHERE2
                 DFB          12,10,08                  ;09->12,10->10,11->08
                 DFB          06,04,02,15               ;12->6,13->04,14->02,15->15
                 PAGE
-;;;                REP          40
 * APPEND BUG PATCHES
 ****************************
 SC3             EQU          *
@@ -4406,7 +4343,6 @@ BUMPER          EQU          *
 GOBACK          LDA          #0
                 STA          EOFFLAG                   ;TURN FLAG OFF
                 JMP          FIXIT2                    ;Go to FIXIT2 as exit
-;;;                REP          40
 VPATCH          EQU          *
                 STA          CCBRQM                    ;ORIGINAL INSTRUCTION
                 JSR          DOSGO                     ;GO SAVE
@@ -4432,94 +4368,8 @@ FIXIT           EQU          *
                 STX          EOFFLAG                   ;KNOW TO CROSS SECTOR BOUNDARY
                 BNE          BACK                      ;ALWAYS TAKEN
                 PAGE
-;;;                REP          40
 * END OF BOOT PAGE DATA SETUP
-;;;                REP          40
 *
-* FIXIT2 was developed to fix the wrap around
-* problem APPEND has when trying to APPEND to
-* a sequential file which is >255 sectors in length.
-*
-*                  Fix by
-*
-*              Fern Bachman
-*               Guil Banks
-*           September 28, 1982
-*
-* Fix to fix added to correctly APPEND to a sector
-* 255 bytes in length
-*
-*                    by
-*                Guil Banks
-*               July 11, 1983
-*
-;;;                REP          30
-;;;                SKP          1
-;;;FIXIT2          EQU          *
-;;;                LDA          CCBRLN                    ;Current record length lo
-;;;                STA          DCBCSB                    ;Current sector byte
-;;;                STA          DCBCRR                    ;Current relative record
-;;;                LDA          CCBRLN+1                  ;Do hi as well
-;;;                STA          DCBCSB+1
-;;;                STA          DCBCRR+1
-;;;                STA          DCBCRS                    ;Set current relative sector
-;;;                TSX
-;;;                STX          ENTSTK
-;;;                JMP          GOODIO
-;;;                SKP          2
-;;;                REP          30
-*
-*   Upper/Lower case patch
-*   for DOS 3.3C and BASIC
-*
-*            by
-*        Guil Banks
-*        Mark Houde
-*
-;;;                REP          30
-*
-* This routine converts all characters
-* that are not between quotes to
-* upper case and returns them to the
-* input buffer ($200). This works with
-* DOS, Integer & Applesoft.
-*
-* Upon entry -
-*
-*              X Reg = 0
-*
-* Upon exit  -
-*
-*              Y Reg = $FF
-*              ACCUM = $8D
-*              X Reg = unknown
-*
-;;;                REP          30
-;;;                DO           ULC
-;;;UPRCASE         EQU          *
-;;;LUP1            LDA          LBUFF,X                   ;Get a char
-;;;                CMP          #'"+$80                   ;Is it a quote?
-;;;                BNE          CHK4UC                    ;=> if not
-;;;LUP2            INX                                    ;Bump to next char
-;;;                LDA          LBUFF,X                   ;Get it
-;;;                CMP          #'"+$80                   ;Closing quote?
-;;;                BEQ          NEXTCHR                   ;=> if so
-;;;                CMP          #$8D                      ;End of line?
-;;;                BNE          LUP2                      ;=> if not
-;;;ULFINI          LDY          #$FF                      ;Do what DOS wants
-;;;                STY          CMDNO
-;;;                RTS                                    ;   & exit
-;;;CHK4UC          EQU          *
-;;;                CMP          #$E0                      ;Upper case?
-;;;                BCC          CHK4CR                    ;=> if not
-;;;                AND          #$DF                      ;Make upper case
-;;;                STA          LBUFF,X                   ;   & restore
-;;;CHK4CR          CMP          #$8D                      ;End of input?
-;;;                BEQ          ULFINI                    ;=> if so
-;;;NEXTCHR         INX                                    ;Bump to next char
-;;;                BNE          LUP1                      ;=> always
-;;;                FIN
-;;;                SKP          1
 BHERE1          EQU          >*
                 DS           $FD-BHERE1,0
 * LOAD ADDRESS FOR CODE (PG BDY)
@@ -4536,13 +4386,8 @@ GRPGC           DFB          <(ENDOFDOS-TRK0LDR-$100)
 ********************
                 PAGE
 DOSLODR         EQU          *
-;;;                DO           >DOSLODR
-;;;                ???                                    ;ERROR IF NOT ON PAGE BOUNDARY
-;;;                FIN
-;;;                REP          40
 * FAST BOOT AT 2:1 INTERLEAVE
 * FOR 16-SECTOR DISKETTES
-;;;                REP          40
                 STX          IBSLOT                    ; SET BOOT SLOT
                 STX          IBPSLT                    ; SET PREVIOUS SLOT
                 LDA          #1                        ; SET PREV DRIVE
@@ -4705,9 +4550,8 @@ DCT             DFB          0,1,$EF,$D8
 ;
 ;FILE DIRECTORY DEFINITION
 ;
-;;;                DSECT
-DSECT	EQU	*	;;;
-	ORG	0	;;;
+DSECT	EQU	*
+	ORG	0
 FILDIR          EQU          *
 FDUCDE          DS           1                         ; FILE USE CODE
 FDLTRK          DS           1                         ; LINK TO NEXT DIR TRACK
@@ -4722,8 +4566,7 @@ FDTRK           EQU          0                         ; TRACK
 FDSEC           EQU          1                         ; SECTOR
 ;
 FDLAST          EQU          FILDIR+256
-;;;                DEND
-	ORG	DSECT	;;;
+	ORG	DSECT
 ; ####################################################################################################
 ; #   END OF FILE:  BOOTLDR
 ; #   LINES      :  436
@@ -5931,42 +5774,6 @@ SEEKCNT         EQU          $4F8                      ;# RESEEKS BEFORE RECALIB
 RETRYCNT        EQU          $578
 RECALCNT        EQU          $6F8                      ;# RECALIBRATES -1
                 PAGE
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;*
-;;;* DIAGMODE EQUATES...
-;;;*
-;;;SP              EQU          $A0                       ;SPACE (INDICATOR OFF)
-;;;TD              EQU          4                         ;DISPL BETWEEN CHARS
-;;;TC1             EQU          $1E                       ;^ - RWTS ACTIVE
-;;;TL1             EQU          $07D0
-;;;TC2             EQU          $0D                       ;M - MOTOR STARTUP
-;;;TL2             EQU          TL1+TD
-;;;TC3             EQU          $13                       ;S - SEEK IN PROGRESS
-;;;TL3             EQU          TL2+TD
-;;;TC4             EQU          $01                       ;A - READING ADDRESS
-;;;TL4             EQU          TL3+TD
-;;;TC5             EQU          $0C                       ;L - NOT DESIRED SECTOR (LATENCY)
-;;;TL5             EQU          TL4+1
-;;;TC6             EQU          $05                       ;E - ADDRESS ERROR
-;;;TL6             EQU          TL5+1
-;;;TC7             EQU          $10                       ;P - PRENIBBILIZING
-;;;TL7             EQU          TL4+TD
-;;;TC8             EQU          $17                       ;W - WRITING
-;;;TL8             EQU          TL7+TD
-;;;TC9             EQU          $12                       ;R - READING
-;;;TL9             EQU          TL8+TD
-;;;TC10            EQU          $05                       ;E - READ ERROR
-;;;TL10            EQU          TL9+TD
-;;;TC11            EQU          $0F                       ;O - POSTNIBBLIZING
-;;;TL11            EQU          TL10+TD
-;;;*
-;;;SCOUNT          EQU          $2FE                      ;SECTORS-ACCESSED COUNT
-;;;LCOUNT          EQU          $2FF                      ;LATENCY COUNT
-;;;TL12            EQU          TL11+TD                   ;LATENCY POSITION
-;;;                PAGE
-;;;                FIN
-;;;                LST          ON
 **************************
 *                        *
 *     READ/WRITE A       *
@@ -6059,12 +5866,6 @@ RECALCNT        EQU          $6F8                      ;# RECALIBRATES -1
                 PAGE
 RWTS            STY          IOBPL                     ;UPON ENTRY, A&Y POINT AT THE
                 STA          IOBPH                     ;I/O CONTROL BLOCK (IOB)
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDY          #TC1                      ;SAY WE'RE ACTIVE
-;;;                STY          TL1
-;;;                FIN
-;;;                LST          ON
                 LDY          #2                        ;SET RECALIBRATE
                 STY          RECALCNT                  ; COUNT
                 LDY          #MAXSEEKS                 ;SET RESEEK
@@ -6173,17 +5974,6 @@ NOWAIT          EQU          *
 *
 *  WAIT FOR MOTOR SPEED TO COME UP.
 *
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDY          #TC2                      ;SAY 'MOTOR COMING ON'
-;;;                STY          TL2
-;;;                LDY          #0                        ;CLEAR SECTOR AND
-;;;                STY          SCOUNT                    ; LATENCY COUNTERS
-;;;                STY          LCOUNT
-;;;                LDY          #SP                       ;SHUT OFF THE
-;;;                STY          TL12                      ; LATENCY INDICATOR
-;;;                FIN
-;;;                LST          ON
                 LDY          MONTIME+1                 ;IF MOTORTIME IS POSITIVE,
                 BPL          MOTORUP                   ; THEN SEEK WASTED ENUFF TIME FOR US
 MOTOF           LDY          #$12                      ;DELAY 100 USEC PER COUNT
@@ -6194,12 +5984,6 @@ CONWAIT         DEY
                 INC          MONTIME+1
                 BNE          MOTOF                     ;COUNT UP TO $0000
 MOTORUP         EQU          *
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDY          #SP                       ;SAY 'MOTOR RUNNING'
-;;;                STY          TL2
-;;;                FIN
-;;;                LST          ON
 
 ; ####################################################################################################
 ; #   END OF FILE:  RWTSONE
@@ -6226,44 +6010,12 @@ TRYTRK          EQU          *
                 ROR          A                         ;SET CARRY=1 FOR READ, 0 FOR WRITE
                 PHP                                    ;AND SAVE THAT
                 BCS          TRYTRK2                   ;MUST PRENIBBLIZE FOR WRITE.
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDY          #TC7                      ;SAY 'PRENIBBLIZING'
-;;;                STY          TL7
-;;;                FIN
-;;;                LST          ON
                 JSR          PRENIB16
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDY          #SP                       ;PRENIB FINISHED
-;;;                STY          TL7
-;;;                FIN
-;;;                LST          ON
 TRYTRK2         LDY          #$30                      ;ONLY 48 RETRIES OF ANY KIND.
                 STY          RETRYCNT
 TRYADR          LDX          SLOT                      ;GET SLOT NUM INTO X-REG
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #TC4                      ;SAY 'READING ADDRESS'
-;;;                STA          TL4
-;;;                LDA          #SP                       ;SAY 'NO ADDRESS ERROR' (YET)
-;;;                STA          TL6
-;;;                FIN
-;;;                LST          ON
                 JSR          RDADR16                   ;READ NEXT ADDRESS FIELD
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #SP                       ;ADDRESS-READ DONE
-;;;                STA          TL4
-;;;                FIN
-;;;                LST          ON
                 BCC          RDRIGHT                   ;IF READ IT RIGHT, HURRAH!
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #TC6                      ;SAY 'ADDRESS ERROR'
-;;;                STA          TL6
-;;;                FIN
-;;;                LST          ON
 TRYADR2         DEC          RETRYCNT                  ;ANOTHER MISTAEK!!
                 BPL          TRYADR                    ; WELL, LET IT GO THIS TIME.,
 *
@@ -6328,77 +6080,20 @@ CORRECTVOL      EQU          *
                 TAY                                    ;MOVE TO INDEX REG
                 LDA          INTRLEAV,Y                ;COMPUTE PHYSICAL SECTOR
                 CMP          SECT                      ;DID WE GET THE SECTOR?
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                BEQ          GOTSECT                   ;=>WE FOUND IT!
-;;;                LDA          #TC5                      ;SAY 'LATENCY'
-;;;                STA          TL5
-;;;                LDA          SCOUNT                    ;ARE WE WAITING FOR FIRST SECTOR?
-;;;                BEQ          NOLAT                     ;=>YES. LATENCY UNPREDICTABLE ANYWAY
-;;;                INC          LCOUNT                    ;NO, COUNT SECTORS MISSED
-;;;NOLAT           EQU          *
-;;;                JMP          TRYADR2                   ;NOW..GET CORRECT SECTOR..
-;;;                ELSE
-;;;                LST          ON
                 BNE          TRYADR2                   ;NO, KEEP TRYING.
-;;;                FIN
 *
 * HOORAY! WE GOT THE RIGHT SECTOR!
 *
 GOTSECT         EQU          *
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #SP                       ;SAY 'NO LATENCY'
-;;;                STA          TL5
-;;;                INC          SCOUNT                    ;BUMP 'SECTORS-ACCESSED' COUNT
-;;;                FIN
-;;;                LST          ON
                 PLP
                 BCC          WRIT                      ;CARRY WAS SET FOR READ OPERATION,
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #TC9                      ;SAY 'READING'
-;;;                STA          TL9
-;;;                LDA          #SP                       ;SAY 'NO READ ERROR' (YET)
-;;;                STA          TL10
-;;;                FIN
-;;;                LST          ON
                 JSR          READ16                    ;CLEARED FOR WRITE
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #SP                       ;READ FINISHED
-;;;                STA          TL9
-;;;                FIN
-;;;                LST          ON
                 PHP                                    ;SAVE STATUS OF READ OPERATION
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                BCC          GOODREAD                  ;NO ERROR
-;;;                LDA          #TC10                     ;SAY 'READ ERROR'
-;;;                STA          TL10
-;;;                JMP          TRYADR2                   ;RETRY ON ERROR
-;;;*
-;;;GOODREAD        EQU          *
-;;;                ELSE
-;;;                LST          ON
                 BCS          TRYADR2                   ;CARRY SET UPON RETURN IF BAD READ
-;;;                FIN
                 PLP                                    ;CAREFUL OF STACK
                 LDX          #0                        ;SET TO POSTNIBLIZE
                 STX          T0                        ; ALL 256 BYTES OF THE SECTOR
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #TC11                     ;SAY 'POSTINIBBLIZING'
-;;;                STA          TL11
-;;;                FIN
-;;;                LST          ON
                 JSR          POSTNB16                  ;DECODE INTO REAL WORLD DATA
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #SP                       ;POSTNIB COMPLETED
-;;;                STA          TL11
-;;;                FIN
-;;;                LST          ON
                 LDX          SLOT                      ;RESTORE SLOTNUM INTO X
 ALLDONE         CLC
                 DFB          $24                       ;SKIP OVER NEXT BYTE WITH BIT OPCODE
@@ -6406,44 +6101,9 @@ HNDLERR         SEC                                    ;INDICATE AN ERROR
                 LDY          #$0D                      ;GIVE HIM ERROR#
                 STA          (IOBPL),Y
                 LDA          MOTOROFF,X                ;TURN IT OFF...
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;* AVERAGE LATENCY = LCOUNT/SCOUNT
-;;;                LDA          LCOUNT                    ;GET TOTAL LATENCY
-;;;                LDY          #0                        ;CLEAR QUOTIENT
-;;;DIVIDE          EQU          *
-;;;                CMP          SCOUNT                    ;DONE?
-;;;                BCC          PRTLAT                    ;=>YES.PRINT IT
-;;;                SBC          SCOUNT                    ;REMOVE SCOUNT
-;;;                INY                                    ;INCREMENT QUOTIENT
-;;;                BNE          DIVIDE
-;;;*
-;;;PRTLAT          TYA
-;;;                AND          #$0F                      ;MAX LATENCY=15
-;;;                ORA          #$B0                      ;MAKE ASCII
-;;;                CMP          #$BA                      ;IS IT A-F?
-;;;                BCC          PRTL2                     ;=>NO
-;;;                ADC          #6                        ;ADD 7 (INCLUDES CARRY)
-;;;PRTL2           STA          TL12                      ;STUFF LATENCY COUNT
-;;;                LDA          #SP                       ;SAY 'RWTS NOT ACTIVE'
-;;;                STA          TL1
-;;;                FIN
-;;;                LST          ON
                 RTS
 WRIT            EQU          *
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #TC8                      ;SAY 'WRITING'
-;;;                STA          TL8
-;;;                FIN
-;;;                LST          ON
                 JSR          WRITE16                   ;WRITE NYBBLES NOW
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #SP                       ;WRITE FINISHED
-;;;                STA          TL8
-;;;                FIN
-;;;                LST          ON
                 BCC          ALLDONE                   ;IF NO ERRORS.
                 LDA          #IBWPER                   ;DISK IS WRITE PROTECTED!!
                 BCS          HNDLERR                   ;ALWAYS TAKEN
@@ -6454,12 +6114,6 @@ WRIT            EQU          *
 * IF DRIVNO IS POSITIVE, ON DRIVE 2
 *
 MYSEEK          PHA                                    ;AND PRESERVE A-REGISTER
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #TC3                      ;SAY 'SEEKING'
-;;;                STA          TL3
-;;;                FIN
-;;;                LST          ON
                 LDY          #$01                      ;IS THIS A TWO-PHASE DISC?
                 LDA          (DEVCTBL),Y
                 ROR          A                         ;GET # OF PHASES INTO CARRY
@@ -6468,12 +6122,6 @@ MYSEEK          PHA                                    ;AND PRESERVE A-REGISTER
                 ASL          A
                 JSR          MYSEEK2
                 LSR          CURTRK                    ;DIVIDE BACK DOWN
-;;;                LST          OFF
-;;;                DO           DIAGMODE
-;;;                LDA          #SP
-;;;                STA          TL3                       ;SEEK DONE
-;;;                FIN
-;;;                LST          ON
                 RTS
 MYSEEK2         STA          TRKN                      ;SAVE DESTINATION TRACK(*2)
                 JSR          XTOY                      ;SET Y=SLOT#
@@ -6537,11 +6185,7 @@ SETRTS          RTS
 *
 NSYNC           EQU          $45                       ;NUM GAP SELF-SYNC NIBLS
 *
-;;;                REP          40
 DSKFORM         EQU          *
-;;;                DO           DIAGMODE                  ;ELIMINATE FMTR FROM DIAG ASSEMBLY
-;;;                LST          OFF
-;;;                ELSE
                 LDY          #3
                 LDA          (IOBPL),Y                 ;VOLUME NUMBER IN IOB.
                 STA          NVOL                      ;FOR FORMATTER.
@@ -6711,9 +6355,6 @@ FOUND           DFB          0,0,0,0                   ;'SECTOR FOUND' TABLE.
                 DFB          0,0,0,0
                 DFB          0,0,0,0
                 DFB          0,0,0,0
-;;;                FIN
-;;;                LST          ON
-;;;                REP          40
 * THIS TABLE IS USED TO TRANSLATE
 *  LOGICAL (REQUESTED) SECTOR NUMBER
 *  TO PHYSICAL SECTOR NUMBER. THE
@@ -6722,7 +6363,6 @@ FOUND           DFB          0,0,0,0                   ;'SECTOR FOUND' TABLE.
 *  ORDER. THE TRANSLATION WILL ALLOW
 *  TIME BETWEEN SECTORS FOR READS.
 *
-;;;                REP          40
 *
 * NOTE: THE CURRENT IMPLEMENTATION OF DOS
 *  USUALLY ACCESSES SECTORS IN DECREASING
@@ -6765,11 +6405,9 @@ INTRLEAV        EQU          *
 * ERROR9X CALLED FROM DOS5 LABEL ERROR9
 *
 *
-;;;                REP          40
 *
 * DOS 3.3 REVISION B PATCH
 *
-;;;                REP          40
 *****************************
 SDP1            EQU          *                         ;START OF DOS PATCHES
 RCPATCH         EQU          *
@@ -6778,13 +6416,8 @@ RCPATCH         EQU          *
                 LDA          $C081
                 LDA          #0
                 STA          $E000
-;;;                DO           DOS33B
                 JSR          OFF80
                 JMP          RCBACK
-;;;                ELSE
-;;;                JMP          RCBACK
-;;;                DS           3,0
-;;;                FIN
 ******************************
 CLRBYTE         STA          TEMP1A
                 STA          CB                        ;SET TYPE PARAM DEFAUTL=0
@@ -6806,9 +6439,6 @@ ERROR9X         JSR          RTNFCB
 ******************************
 EDP1            EQU          *-1                       ;END OF DOS PATCHES FOR RELOCTR
 ENDOFDOS        EQU          *
-;;;                DO           ENDOFDOS-$4000
-;;;                FAIL         2,'DOS                    LENGTH NOT CORRECT'
-;;;                FIN
 
 ; ####################################################################################################
 ; #   END OF FILE:  DOSPTCH
