@@ -61,7 +61,7 @@ ULC             EQU          0                         ;1=ASM with lower case pa
 * (C) COPYRIGHT 1978,1980,1982 APPLE COMPUTER, INC. *
 *                                                   *
 *****************************************************
-;;;                SKP          2
+                SKP          2
 *********************************
 *                               *
 *  ADAPTED FOR MACRO EDASM BY   *
@@ -69,7 +69,7 @@ ULC             EQU          0                         ;1=ASM with lower case pa
 *         DEC  1980             *
 *                               *
 *********************************
-;;;                SKP          2
+                SKP          2
 *********************************
 *                               *
 *  DOS 3.3 REVISION B PATCHES   *
@@ -77,7 +77,7 @@ ULC             EQU          0                         ;1=ASM with lower case pa
 *          JUL 1982             *
 *                               *
 *********************************
-;;;                SKP          2
+                SKP          2
 *********************************
 *                               *
 *  DOS 3.3 REV B PATCHES VER 2  *
@@ -85,7 +85,7 @@ ULC             EQU          0                         ;1=ASM with lower case pa
 *          SEP 1982             *
 *                               *
 *********************************
-;;;                SKP          2
+                SKP          2
 *********************************
 *                               *
 *    DOS33C PATCHES (APPEND &   *
@@ -5650,7 +5650,7 @@ MOVEOF          EQU          *
                 LDX          #$00                      ; NO, THEN CLEAR X
                 STX          EOFFLAG                   ; CLEAR EOF FLAG
 GOON            RTS
-;;;                SKP          4
+                SKP          4
 ***********************************************
 *
 * TURN Apple //e 80 COLUMN CARD
@@ -6790,7 +6790,7 @@ CLRBYTE         STA          TEMP1A
                 STA          CB                        ;SET TYPE PARAM DEFAUTL=0
                 STA          CB+1
                 RTS
-;;;                SKP          4
+                SKP          4
 CLRSTS1         JSR          CLRSTS
                 STY          RSTATE                    ;PREVENTS FOREVER 'FILE NOT FOUND'
                 RTS                                    ; IN APPLESOFT

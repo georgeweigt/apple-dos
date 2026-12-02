@@ -45,4 +45,4 @@ SRC =	Apple\ DOS\ 3.3C\ Source\ Code/DOS33C.pretty \
 
 patchfile:
 	cat $(SRC) > orig.s
-	diff -u orig.s apple-dos.s > patchfile || :
+	diff orig.s apple-dos.s > patchfile || :
